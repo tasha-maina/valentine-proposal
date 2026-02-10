@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tasha 💖 Be My Valentine</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffdee9, #fff1f6);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', sans-serif;
+      color: #6b1e3a;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 45px;
+      border-radius: 25px;
+      width: 90%;
+      max-width: 420px;
+      text-align: center;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+      animation: fadeIn 1.5s ease;
+    }
+
+    h1 {
+      font-size: 26px;
+      margin-bottom: 15px;
+    }
+
+    p {
+      font-size: 16px;
+      margin-bottom: 25px;
+    }
+
+    button {
+      padding: 12px 26px;
+      font-size: 16px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      margin: 10px;
+    }
+
+    .yes {
+      background: #ff4d88;
+      color: white;
+    }
+
+    .no {
+      background: #e0e0e0;
+      color: #444;
+      position: relative;
+    }
+
+    .message {
+      display: none;
+      margin-top: 25px;
+      font-size: 17px;
+      animation: fadeIn 1s ease;
+    }
+
+    .hearts {
+      position: fixed;
+      bottom: -20px;
+      font-size: 20px;
+      animation: floatUp 5s linear infinite;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-110vh); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Optional music -->
+  <audio autoplay loop>
+    <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_0f5cfd0c68.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="card">
+    <h1>NATASHA 💖</h1>
+    <p>
+      Will you be my Valentine<br>
+      today and always?
+    </p>
+
+    <button class="yes" onclick="sayYes()">Yes 💕</button>
+    <button class="no" id="noBtn" onclick="sayNo()">No 😭</button>
+
+    <div class="message" id="yesMsg">
+      🥹💐 I knew you’d say yes.<br><br>
+      You are worthy of love, softness,<br>
+      flowers, patience, and joy.<br><br>
+      I love you, NATASHA 💖<br>
+      Always.
+    </div>
+
+    <div class="message" id="noMsg">
+      😭😭 please don’t say no<br>
+      my heart can’t take it 💔
+    </div>
+  </div>
+
+  <script>
+    function sayYes() {
+      document.getElementById("yesMsg").style.display = "block";
+      document.getElementById("noMsg").style.display = "none";
+      createHearts();
+    }
+
+    function sayNo() {
+      document.getElementById("noMsg").style.display = "block";
+      document.getElementById("yesMsg").style.display = "none";
+    }
+
+    function createHearts() {
+      for (let i = 0; i < 15; i++) {
+        const heart = document.createElement("div");
+        heart.className = "hearts";
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 5000);
+      }
+    }
+  </script>
+
+</body>
+</html>
